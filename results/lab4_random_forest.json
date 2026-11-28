@@ -1,0 +1,98 @@
+[
+  {
+    "algorithm": "Случайный лес",
+    "task": "classification",
+    "stage": "baseline",
+    "model": "RandomForestClassifier()",
+    "ROC-AUC": 0.7883215575517895,
+    "PR-AUC": 0.4279802879016107,
+    "F1": 0.3595959595959596,
+    "Precision": 0.6252927400468384,
+    "Recall": 0.2523629489603025,
+    "Accuracy": 0.8948357845847617,
+    "threshold": 0.5,
+    "fit_seconds": 1.0034193000028608
+  },
+  {
+    "algorithm": "Случайный лес",
+    "task": "regression",
+    "stage": "baseline",
+    "model": "RandomForestRegressor()",
+    "MAE": 285.1735320629053,
+    "RMSE": 492.9828887351616,
+    "R2": 0.9373814712542585,
+    "fit_seconds": 1.7156417000005604
+  },
+  {
+    "algorithm": "Случайный лес",
+    "task": "classification",
+    "stage": "improved",
+    "model": "RandomForestClassifier(300, min_samples_leaf=10, max_features=sqrt)",
+    "ROC-AUC": 0.8048276955965402,
+    "PR-AUC": 0.4538654755677812,
+    "F1": 0.4919966301600674,
+    "Precision": 0.44376899696048633,
+    "Recall": 0.5519848771266541,
+    "Accuracy": 0.8666371779276789,
+    "threshold": 0.19999999999999996,
+    "fit_seconds": 3.0756288999982644
+  },
+  {
+    "algorithm": "Случайный лес",
+    "task": "regression",
+    "stage": "improved",
+    "model": "RandomForestRegressor(300, max_features=0.7, min_samples_leaf=5) + daytype",
+    "MAE": 241.02300585016948,
+    "RMSE": 411.51821916803124,
+    "R2": 0.9563667759796877,
+    "fit_seconds": 2.9535486999957357
+  },
+  {
+    "algorithm": "Случайный лес",
+    "task": "classification",
+    "stage": "scratch",
+    "model": "RandomForestClassifierScratch(100)",
+    "ROC-AUC": 0.7946228336921899,
+    "PR-AUC": 0.443530961623747,
+    "F1": 0.3377529658060014,
+    "Precision": 0.6453333333333333,
+    "Recall": 0.22873345935727787,
+    "Accuracy": 0.8950569501271702,
+    "threshold": 0.5,
+    "fit_seconds": 24.953692000002775
+  },
+  {
+    "algorithm": "Случайный лес",
+    "task": "regression",
+    "stage": "scratch",
+    "model": "RandomForestRegressorScratch(100)",
+    "MAE": 289.160035064364,
+    "RMSE": 503.4254435724732,
+    "R2": 0.9347005547770321,
+    "fit_seconds": 73.68785449999996
+  },
+  {
+    "algorithm": "Случайный лес",
+    "task": "classification",
+    "stage": "scratch_improved",
+    "model": "RandomForestClassifierScratch(300, min_samples_leaf=10, max_features=sqrt)",
+    "ROC-AUC": 0.8030245746691871,
+    "PR-AUC": 0.4496985476239178,
+    "F1": 0.488034188034188,
+    "Precision": 0.4453978159126365,
+    "Recall": 0.5396975425330813,
+    "Accuracy": 0.8675218400973128,
+    "threshold": 0.20999999999999996,
+    "fit_seconds": 21.92970740000601
+  },
+  {
+    "algorithm": "Случайный лес",
+    "task": "regression",
+    "stage": "scratch_improved",
+    "model": "RandomForestRegressorScratch(300, max_features=0.7, min_samples_leaf=5) + daytype",
+    "MAE": 240.66586699645973,
+    "RMSE": 411.18478786708596,
+    "R2": 0.9564374546906691,
+    "fit_seconds": 51.67560560000129
+  }
+]

@@ -10,7 +10,6 @@ class _KNNBase(BaseEstimator):
         self.chunk_size = chunk_size
 
     def _store(self, X, y):
-        # «Обучение» KNN — просто запоминание выборки.
         self.X_ = np.asarray(X, dtype=np.float64)
         self.y_ = np.asarray(y, dtype=np.float64)
         self.sq_norms_ = (self.X_ ** 2).sum(axis=1)
@@ -21,10 +20,8 @@ class _KNNBase(BaseEstimator):
         X = np.asarray(X, dtype=np.float64)
         k = self.n_neighbors
         out = np.empty(len(X))
-        # Считаем по частям, чтобы матрица расстояний помещалась в память.
         for start in range(0, len(X), self.chunk_size):
             batch = X[start:start + self.chunk_size]
-            # ||a - b||^2 = ||a||^2 + ||b||^2 - 2ab — без явного цикла по парам.
             d2 = (batch ** 2).sum(axis=1)[:, None] + self.sq_norms_[None, :] - 2 * batch @ self.X_.T
             np.maximum(d2, 0, out=d2)
             idx = np.argpartition(d2, k - 1, axis=1)[:, :k]

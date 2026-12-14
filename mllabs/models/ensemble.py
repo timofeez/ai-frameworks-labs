@@ -10,12 +10,10 @@ def _sigmoid(z):
     return 1 / (1 + np.exp(-np.clip(z, -35, 35)))
 
 
-# ------------------------------------------------------------------ Random forest
 
 def _fit_forest_tree(Xb, y, w, n_bins, params, seed, bootstrap):
     rng = np.random.default_rng(seed)
     if bootstrap:
-        # Бутстрэп через веса: объект, выбранный k раз, получает вес k.
         counts = np.bincount(rng.integers(0, len(y), len(y)), minlength=len(y))
         w = w * counts
     return build_tree(Xb, y, w, n_bins, rng=rng, **params)
@@ -41,7 +39,6 @@ class _ForestBase(BaseEstimator):
         params = dict(max_depth=self.max_depth, min_samples_split=self.min_samples_split,
                       min_samples_leaf=self.min_samples_leaf, max_features=self.max_features)
         seeds = np.random.default_rng(self.random_state).integers(0, 2**31, self.n_estimators)
-        # Деревья независимы, поэтому обучаются параллельно.
         self.trees_ = Parallel(n_jobs=self.n_jobs)(
             delayed(_fit_forest_tree)(Xb, y, w, self.binner_.n_bins_, params, s, self.bootstrap)
             for s in seeds)
@@ -93,7 +90,6 @@ class RandomForestClassifierScratch(ClassifierMixin, _ForestBase):
         return self.classes_[(self.predict_proba(X)[:, 1] >= 0.5).astype(int)]
 
 
-# -------------------------------------------------------------- Gradient boosting
 
 class _BoostingBase(BaseEstimator):
     def __init__(self, n_estimators=100, learning_rate=0.1, max_depth=3, min_samples_leaf=1,
@@ -110,7 +106,6 @@ class _BoostingBase(BaseEstimator):
     def _sample_weights(self, rng, base_w):
         if self.subsample >= 1.0:
             return base_w
-        # Стохастический бустинг: каждое дерево видит случайную долю объектов.
         mask = rng.random(len(base_w)) < self.subsample
         return base_w * mask
 
@@ -144,7 +139,7 @@ class GradientBoostingRegressorScratch(RegressorMixin, _BoostingBase):
         F = np.full(len(y), self.init_)
         self.trees_, self.train_loss_ = [], []
         for _ in range(self.n_estimators):
-            residual = y - F                     # антиградиент квадратичной потери
+            residual = y - F
             tree = self._grow(Xb, residual, self._sample_weights(rng, np.ones(len(y))), rng)
             F += self.learning_rate * tree.predict(Xb)
             self.trees_.append(tree)
@@ -174,7 +169,7 @@ class GradientBoostingClassifierScratch(ClassifierMixin, _BoostingBase):
         Xb = self.binner_.transform(X)
         base_w = class_weights(y, self.class_weight)
         p0 = np.average(y, weights=base_w)
-        self.init_ = np.log(p0 / (1 - p0))       # начальное приближение — логарифм шансов
+        self.init_ = np.log(p0 / (1 - p0))
         F = np.full(len(y), self.init_)
         self.trees_, self.train_loss_ = [], []
         for _ in range(self.n_estimators):

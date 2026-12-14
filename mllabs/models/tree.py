@@ -24,10 +24,10 @@ class Binner:
         for col in X.T:
             uniq = np.unique(col)
             if len(uniq) <= self.max_bins:
-                edges = (uniq[:-1] + uniq[1:]) / 2      # граница между соседними значениями
+                edges = (uniq[:-1] + uniq[1:]) / 2
             else:
                 qs = np.linspace(0, 1, self.max_bins + 1)[1:-1]
-                edges = np.unique(np.quantile(col, qs))  # квантили — корзины равной наполненности
+                edges = np.unique(np.quantile(col, qs))
             self.edges_.append(edges)
         self.n_bins_ = max(len(e) for e in self.edges_) + 1
         return self
@@ -36,7 +36,6 @@ class Binner:
         X = np.asarray(X, dtype=np.float64)
         out = np.empty(X.shape, dtype=np.uint8)
         for j, edges in enumerate(self.edges_):
-            # Корзина b означает: x меньше edges[b] и не меньше edges[b - 1].
             out[:, j] = np.searchsorted(edges, X[:, j], side="right")
         return out
 
@@ -66,7 +65,7 @@ class TreeArrays:
     @property
     def depth(self):
         depth = np.zeros(len(self.left), dtype=int)
-        for node in range(len(self.left)):     # дети всегда создаются после родителя
+        for node in range(len(self.left)):
             if self.left[node] != -1:
                 depth[self.left[node]] = depth[self.right[node]] = depth[node] + 1
         return int(depth.max())
@@ -123,7 +122,6 @@ def build_tree(Xb, y, w, n_bins, max_depth=None, min_samples_split=2, min_sample
         def hist(weights):
             return np.bincount(flat, weights=np.repeat(weights, f), minlength=size).reshape(f, n_bins)
 
-        # Гистограммы по корзинам: число объектов, сумма весов, сумма wy и wy².
         cnt = np.bincount(flat, minlength=size).reshape(f, n_bins)
         W, S, Q = hist(wi), hist(wi * yi), hist(wi * yi * yi)
         Wl, Sl, Ql, Cl = (a.cumsum(axis=1)[:, :-1] for a in (W, S, Q, cnt))

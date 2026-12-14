@@ -1,0 +1,98 @@
+[
+  {
+    "algorithm": "Градиентный бустинг",
+    "task": "classification",
+    "stage": "baseline",
+    "model": "GradientBoostingClassifier()",
+    "ROC-AUC": 0.8021150834563389,
+    "PR-AUC": 0.46004497442029907,
+    "F1": 0.3062409288824383,
+    "Precision": 0.659375,
+    "Recall": 0.1994328922495274,
+    "Accuracy": 0.8942828707287405,
+    "threshold": 0.5,
+    "fit_seconds": 8.30187009999645
+  },
+  {
+    "algorithm": "Градиентный бустинг",
+    "task": "regression",
+    "stage": "baseline",
+    "model": "GradientBoostingRegressor()",
+    "MAE": 349.5764740431828,
+    "RMSE": 542.4736627035029,
+    "R2": 0.9241777820020844,
+    "fit_seconds": 3.226143599997158
+  },
+  {
+    "algorithm": "Градиентный бустинг",
+    "task": "classification",
+    "stage": "improved",
+    "model": "GradientBoostingClassifier(learning_rate=0.03, max_depth=5, n_estimators=400, subsample=0.8)",
+    "ROC-AUC": 0.8065895647912614,
+    "PR-AUC": 0.4703242115217594,
+    "F1": 0.49722814498933904,
+    "Precision": 0.452991452991453,
+    "Recall": 0.5510396975425331,
+    "Accuracy": 0.8696229127501935,
+    "threshold": 0.16999999999999998,
+    "fit_seconds": 38.10263560000021
+  },
+  {
+    "algorithm": "Градиентный бустинг",
+    "task": "regression",
+    "stage": "improved",
+    "model": "GradientBoostingRegressor(learning_rate=0.05, max_depth=6, n_estimators=300, subsample=0.8) + daytype",
+    "MAE": 239.6591213470016,
+    "RMSE": 404.98782639094793,
+    "R2": 0.9577406214197133,
+    "fit_seconds": 15.46110950000002
+  },
+  {
+    "algorithm": "Градиентный бустинг",
+    "task": "classification",
+    "stage": "scratch",
+    "model": "GradientBoostingClassifierScratch()",
+    "ROC-AUC": 0.8035246261598721,
+    "PR-AUC": 0.46101754524343763,
+    "F1": 0.31140350877192985,
+    "Precision": 0.6870967741935484,
+    "Recall": 0.20132325141776938,
+    "Accuracy": 0.8958310295255999,
+    "threshold": 0.5,
+    "fit_seconds": 17.43005070000072
+  },
+  {
+    "algorithm": "Градиентный бустинг",
+    "task": "regression",
+    "stage": "scratch",
+    "model": "GradientBoostingRegressorScratch()",
+    "MAE": 332.46940865595013,
+    "RMSE": 523.2647355164728,
+    "R2": 0.9294524228369876,
+    "fit_seconds": 6.323849500004144
+  },
+  {
+    "algorithm": "Градиентный бустинг",
+    "task": "classification",
+    "stage": "scratch_improved",
+    "model": "GradientBoostingClassifierScratch(learning_rate=0.03, max_depth=5, n_estimators=400, subsample=0.8)",
+    "ROC-AUC": 0.8085348473567522,
+    "PR-AUC": 0.46846745111183463,
+    "F1": 0.5012722646310432,
+    "Precision": 0.4546153846153846,
+    "Recall": 0.558601134215501,
+    "Accuracy": 0.8699546610638063,
+    "threshold": 0.16999999999999998,
+    "fit_seconds": 85.784914200005
+  },
+  {
+    "algorithm": "Градиентный бустинг",
+    "task": "regression",
+    "stage": "scratch_improved",
+    "model": "GradientBoostingRegressorScratch(learning_rate=0.05, max_depth=6, n_estimators=300, subsample=0.8) + daytype",
+    "MAE": 238.3683517673351,
+    "RMSE": 403.7609645939816,
+    "R2": 0.9579962729851927,
+    "fit_seconds": 35.5687950000065
+  }
+]
